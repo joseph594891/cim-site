@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MemCore 存内计算</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="MemCore 首页">
+        <span class="brand-mark"></span>
+        <span>MemCore</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#architecture">架构</a>
+        <a href="#scenarios">场景</a>
+        <a href="#demo">演示</a>
+        <a href="#contact">合作</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img class="hero-image" src="./assets/hero-chip.png" alt="存内计算芯片阵列渲染图" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Compute-In-Memory Platform</p>
+          <h1>让数据在存储里完成计算</h1>
+          <p class="hero-copy">
+            面向 AI 推理、边缘感知与高吞吐数据处理，把矩阵乘加、向量检索和低功耗控制逻辑靠近存储阵列执行，减少搬运，释放能效。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#demo">查看演示</a>
+            <a class="secondary-action" href="#architecture">了解架构</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="核心指标">
+        <div>
+          <strong>15x</strong>
+          <span>数据搬运能耗降低目标</span>
+        </div>
+        <div>
+          <strong>8-bit</strong>
+          <span>混合精度推理路径</span>
+        </div>
+        <div>
+          <strong>&lt;5 ms</strong>
+          <span>边缘端响应延迟目标</span>
+        </div>
+        <div>
+          <strong>24/7</strong>
+          <span>低功耗在线计算</span>
+        </div>
+      </section>
+
+      <section id="architecture" class="section split">
+        <div>
+          <p class="section-kicker">Architecture</p>
+          <h2>从“搬数据去计算”转向“在数据处计算”</h2>
+          <p>
+            传统架构中，数据在存储、缓存和计算单元之间反复移动。存内计算把部分算子下沉到 SRAM、RRAM 或 Flash 阵列附近，使权重读取、乘加累积和局部归约在同一物理区域完成。
+          </p>
+        </div>
+        <div class="flow">
+          <div class="flow-node">
+            <span>01</span>
+            <strong>存储阵列</strong>
+            <p>权重和特征分块映射到高密度阵列。</p>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-node">
+            <span>02</span>
+            <strong>阵列内乘加</strong>
+            <p>电流、电压或数字近存逻辑完成并行累积。</p>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-node">
+            <span>03</span>
+            <strong>轻量后处理</strong>
+            <p>量化、激活和调度模块输出结果。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="scenarios" class="section">
+        <p class="section-kicker">Use Cases</p>
+        <h2>适合高带宽、低功耗、数据常驻的计算任务</h2>
+        <div class="scenario-grid">
+          <article>
+            <h3>端侧 AI 推理</h3>
+            <p>摄像头、传感器和可穿戴设备在本地完成模型推理，减少云端往返。</p>
+          </article>
+          <article>
+            <h3>向量检索</h3>
+            <p>把相似度计算靠近嵌入向量存储，提升推荐、检索和语义匹配吞吐。</p>
+          </article>
+          <article>
+            <h3>工业控制</h3>
+            <p>在低功耗控制器中实时处理状态数据，支持异常检测和预测维护。</p>
+          </article>
+          <article>
+            <h3>智能存储</h3>
+            <p>让 SSD、数据库加速卡或近存芯片承担筛选、聚合和压缩任务。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="demo" class="section demo-section">
+        <div class="demo-copy">
+          <p class="section-kicker">Interactive Demo</p>
+          <h2>观察计算如何在阵列内完成</h2>
+          <p>
+            调整输入强度，右侧阵列会模拟权重单元并行激活、累积并输出结果。它不是物理级仿真，而是用来展示“少搬运、多并行”的核心思路。
+          </p>
+          <label class="slider-label" for="intensity">
+            输入强度
+            <output id="intensityValue" for="intensity">64%</output>
+          </label>
+          <input id="intensity" type="range" min="10" max="100" value="64" />
+        </div>
+        <div class="array-panel" aria-label="存内计算阵列演示">
+          <canvas id="arrayCanvas" width="720" height="520"></canvas>
+          <div class="array-readout">
+            <span>阵列吞吐</span>
+            <strong id="throughput">12.8 TOPS/W</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div>
+          <p class="section-kicker">Partnership</p>
+          <h2>一起定义下一代低功耗计算</h2>
+          <p>适合芯片方案、边缘 AI 产品、智能传感器和数据密集型系统的联合验证。</p>
+        </div>
+        <a class="primary-action" href="mailto:hello@example.com">联系团队</a>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
